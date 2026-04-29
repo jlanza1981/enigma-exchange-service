@@ -1,0 +1,91 @@
+{
+  "name": "noba_voldemort",
+  "version": "1.0.0",
+  "description": "servicio de gestión de transacciones",
+  "main": "index.js",
+  "scripts": {
+    "clean": "rimraf dist",
+    "dev": "nodemon src/app.ts",
+    "start:prod": "node dist/src/app.js",
+    "build": "tsc -p tsconfig.build.json",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "jest --runInBand --detectOpenHandles --testTimeout=30000",
+    "prepare": "ts-patch install -s"
+  },
+  "keywords": [],
+  "author": "Johanna Lanza / lanza.johanna@gmail.com",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/jest": "^29.5.4",
+    "@types/node": "^20.11.5",
+    "@types/qrcode": "^1.5.5",
+    "@types/uuid": "^9.0.7",
+    "jest": "^29.7.0",
+    "jest-junit": "^16.0.0",
+    "jest-ts-auto-mock": "^2.1.0",
+    "nodemon": "^3.0.3",
+    "prettier": "^3.0.3",
+    "rimraf": "^5.0.5",
+    "ts-auto-mock": "^3.7.2",
+    "ts-jest": "^29.1.2",
+    "ts-node": "^10.9.2",
+    "ts-patch": "^3.1.2",
+    "typescript": "^5.4.3"
+  },
+  "dependencies": {
+    "@fastify/cors": "^8.5.0",
+    "@fastify/rate-limit": "^9.1.0",
+    "@types/bcryptjs": "^2.4.6",
+    "aws-lambda-fastify": "^2.2.0",
+    "aws-sdk": "^2.1518.0",
+    "axios": "^1.6.2",
+    "bcryptjs": "^2.4.3",
+    "fastify": "^4.25.2",
+    "form-data": "^4.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "module_name": "^1.0.0",
+    "mongodb": "^6.2.0",
+    "node-cron": "^3.0.3",
+    "node-input-validator": "^4.5.1",
+    "node-jose": "^2.2.0",
+    "pino": "^8.16.1",
+    "pino-pretty": "^10.3.1",
+    "qrcode": "^1.5.3",
+    "reflect-metadata": "^0.2.1",
+    "uuid": "^9.0.1"
+  },
+  "jest": {
+    "testTimeout": 40000,
+    "setupFiles": [
+      "./test/jest/config.ts"
+    ],
+    "transform": {
+      ".(ts|tsx)": "ts-jest"
+    },
+    "moduleNameMapper": {
+      "^src/(.*)": "<rootDir>/$1",
+      "^test/(.*)": "<rootDir>/../test/$1"
+    },
+    "testRegex": ".spec.ts$",
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js",
+      "json"
+    ],
+    "coverageReporters": [
+      "text",
+      "cobertura"
+    ],
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "coverage"
+        }
+      ]
+    ]
+  }
+}

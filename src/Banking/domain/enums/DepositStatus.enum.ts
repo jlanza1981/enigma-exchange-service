@@ -1,0 +1,6 @@
+export enum DepositStatus {
+  AUTHORIZED = "AUTHORIZED",
+  PENDING = "PENDING",
+  POSTED = "POSTED",
+  CANCELLED = "CANCELLED",
+}

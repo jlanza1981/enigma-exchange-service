@@ -1,0 +1,18 @@
+version: '3'
+services:
+  noba_voldemort:
+    container_name: noba_voldemort
+    image: noba_voldemort
+    restart: always
+    command: npm run dev
+    build: .
+    environment:
+      NODE_ENV: local
+      AWS_ACCESS_KEY_ID: DFDSFDSGFDSGD
+      AWS_SECRET_ACCESS_KEY: DSGSDGSGSGSGSG
+      AWS_REGION: us-east-1
+      SECRET_ID: voldemort.dev
+    volumes:
+      - ./:/app
+    ports:
+      - "4410:8080"

@@ -1,0 +1,5 @@
+export enum TransactionType {
+  DEPOSIT = "DEPOSIT",
+  PROVIDER_DEPOSIT = "PROVIDER_DEPOSIT",
+  WITHDRAWAL = "WITHDRAWAL",
+}
